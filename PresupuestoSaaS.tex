@@ -1,0 +1,170 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- PAQUETES DE IDIOMA Y CODIFICACIÓN ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+
+% --- FUENTES (TIPOGRAFÍA) ---
+% ACTIVADA: Roboto (Estilo Google, moderna, ideal para SaaS/Tech)
+\usepackage[sfdefault]{roboto}
+
+% --- PAQUETES DE FORMATO Y DISEÑO ---
+\usepackage[margin=2.5cm]{geometry} % Márgenes
+\usepackage{titlesec} % Para personalizar títulos
+\usepackage{enumitem} % Para personalizar listas
+\usepackage{xcolor} % Para colores
+\usepackage{setspace} % Para interlineado
+\usepackage{fancyhdr} % Para encabezados y pies de página
+\usepackage{tcolorbox} % Para cajas de texto destacadas
+\usepackage{fontawesome5} % Para iconos (opcional si el compilador lo soporta, si no, se puede quitar)
+
+% --- DEFINICIÓN DE COLORES CORPORATIVOS (Basados en la Infografía) ---
+\definecolor{primary}{RGB}{30, 41, 59}       % Dark Slate
+\definecolor{accent}{RGB}{37, 99, 235}       % Factory Blue
+\definecolor{ardisblue}{RGB}{0, 48, 87}      % Ardis Corporate Blue
+\definecolor{salesgreen}{RGB}{5, 150, 105}   % Emerald Green
+\definecolor{workeramber}{RGB}{217, 119, 6}  % Amber
+
+% --- CONFIGURACIÓN DE TÍTULOS ---
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primary}}{\thesection}{1em}{}[{\titlerule[0.8pt]}]
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{accent}}{\thesubsection}{1em}{}
+
+% --- CONFIGURACIÓN DE ENCABEZADO Y PIE ---
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small \textit{Plataforma SaaS Multi-Tenant Factory}}
+\lhead{\small \textbf{Documento de Arquitectura y Negocio}}
+\cfoot{\thepage}
+
+% --- INICIO DEL DOCUMENTO ---
+\begin{document}
+
+% --- PORTADA ---
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge \textbf{\color{primary}Plataforma SaaS de Gestión de Fábrica}} \\
+    \vspace{0.5cm}
+    {\Large \textit{Arquitectura Multi-Tenant, APS/MES Integrado y Optimización Ardis®}}
+    
+    \vspace{2cm}
+    
+    \begin{tcolorbox}[colback=ardisblue!10!white, colframe=ardisblue, title=\textbf{Resumen Ejecutivo}]
+        Propuesta para el desarrollo de una infraestructura en la nube escalable que digitaliza el ciclo completo de producción: desde la venta distribuida hasta la ejecución en planta, integrando nativamente el software líder mundial de optimización de corte y gestión de fabricación.
+    \end{tcolorbox}
+    
+    \vspace{4cm}
+    
+    \textbf{Preparado para:} Reunión con Cliente, CAROBALL \\
+    \textbf{Autor:} Equipo de Arquitectura e Ingeniería de Ardis Software S.L. \\
+    \textbf{Fecha:} \today
+    
+\end{titlepage}
+
+% --- CONTENIDO ---
+
+\section{Visión General del Modelo de Negocio}
+
+La plataforma se ha diseñado bajo una arquitectura \textbf{SaaS (Software as a Service) Multi-Tenant}. A diferencia del software tradicional que se instala servidor por servidor, nuestra propuesta centraliza la infraestructura permitiendo desplegar instancias de fábrica (Tenants) de manera ilimitada y segura.
+
+\subsection*{Ventajas del Modelo 1...N (Escalabilidad)}
+\begin{itemize}
+    \item \textbf{Economía de Escala:} Un solo mantenimiento evolutivo beneficia a todas las fábricas suscritas.
+    \item \textbf{Despliegue Instantáneo:} Crear una nueva fábrica es cuestión de minutos, no de semanas de consultoría TI.
+    \item \textbf{Aislamiento de Datos:} Garantizamos que, aunque compartan infraestructura, los datos de la \textit{Fábrica A} son invisibles e inaccesibles para la \textit{Fábrica B}.
+\end{itemize}
+
+\vspace{0.5cm}
+
+\section{Flujo Operativo Integrado}
+
+El sistema cubre todo el ciclo de vida del pedido a través de tres módulos interconectados, cada uno potenciado por funcionalidades específicas de Ardis.
+
+\subsection{1. Módulo Comercial (Ventas y Presupuestos)}
+\textit{Objetivo: Descentralizar la entrada de pedidos.}
+
+Este módulo permite abrir las puertas de la fábrica al mundo exterior.
+\begin{itemize}
+    \item \textbf{Tiendas y Clientes (StoreUsers):} Los distribuidores pueden acceder a un portal web B2B para configurar productos y generar presupuestos 24/7 sin colapsar la oficina técnica.
+    \item \textbf{Integración Ardis (Presupuestador y Área de Cliente):} El motor de Ardis calcula en tiempo real el consumo de material estimado, permitiendo dar precios exactos basados en costes reales de optimización y no en estimaciones teóricas.
+\end{itemize}
+
+\subsection{2. Módulo Fábrica (El Cerebro: APS + MES)}
+\textit{Objetivo: Orquestación y Planificación.}
+
+Una vez el pedido es aprobado, entra en el núcleo operativo.
+\begin{itemize}
+    \item \textbf{APS (Planificador Avanzado):} Organiza la cola de trabajo basándose en la capacidad finita de las máquinas y la disponibilidad de material.
+    \item \textbf{MES (Sistema de Ejecución de Manufactura):} Monitoriza el estado de las órdenes. Sabe exactamente dónde está cada pieza.
+    \item \textbf{Integración Ardis (Optimización y Gestión de Órdenes):} Aquí ocurre la gestión técnica pesada. Ardis se encarga de descomponer los pedidos en piezas fabricables, optimizar los tableros y alimentar al sistema MES con datos precisos.
+\end{itemize}
+
+\subsection{3. Módulo Planta (La Ejecución)}
+\textit{Objetivo: Digitalización del Operario (Paperless).}
+
+Sustituimos las hojas de ruta en papel por tablets industriales.
+\begin{itemize}
+    \item \textbf{Interfaz Táctil:} Diseñada para ser usada con guantes. Botones grandes, acciones simples (Inicio/Pausa/Fin) y alertas de parada.
+    \item \textbf{Integración Ardis (Etiquetado y Esquemas):} 
+    \begin{itemize}
+        \item \textit{Esquemas:} El operario visualiza el esquema de corte o montaje generado por Ardis directamente en pantalla.
+        \item \textit{Cola de Trabajo:} Ardis prioriza qué piezas deben cortarse primero para cumplir con los plazos.
+    \end{itemize}
+\end{itemize}
+
+\newpage
+
+\section{Potenciado por Ardis®: Tecnología Líder Integrada}
+
+Un diferenciador clave de nuestra plataforma es la integración nativa con el estándar global en software para la industria del mueble. No es solo un añadido, es el motor que garantiza la eficiencia.
+
+\begin{tcolorbox}[colback=ardisblue!5!white, colframe=ardisblue, title=\textbf{1. Optimización de Corte (Cutting Optimization)}]
+    Utilizamos los algoritmos avanzados de Ardis para maximizar el rendimiento del tablero y gestionar automáticamente los retales (offcuts) reutilizables.
+    \vspace{0.2cm}
+    
+    \textbf{\color{ardisblue} Resultado:} Menos desperdicio de material, mayor margen de beneficio por proyecto.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=ardisblue!5!white, colframe=ardisblue, title=\textbf{2. Conexión a Máquina (CAM)}]
+    Generación automática de programas CNC para seccionadoras y centros de nesting. Eliminamos la necesidad de programación manual a pie de máquina.
+    \vspace{0.2cm}
+    
+    \textbf{\color{ardisblue} Resultado:} Cero errores humanos en la transmisión de medidas y mecanizados.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=ardisblue!5!white, colframe=ardisblue, title=\textbf{3. Etiquetado Inteligente y Esquemas}]
+    Cada pieza nace identificada. El sistema genera etiquetas con códigos de barras/QR que contienen toda la información de la pieza y, mediante la gestión de esquemas complejos, asegura que el operario siempre sepa el siguiente paso.
+    \vspace{0.2cm}
+    
+    \textbf{\color{ardisblue} Resultado:} Flujo de montaje fluido y sin dudas técnicas.
+\end{tcolorbox}
+
+\vspace{0.5cm}
+
+\section{Análisis de Impacto Estratégico (ROI)}
+
+El modelo propuesto ofrece métricas claras de retorno de inversión para la gerencia de las fábricas.
+
+\begin{enumerate}
+    \item \textbf{Reducción de Costes Operativos IT (-40\%):} Al ser SaaS, la fábrica elimina costes de servidores locales, licencias complejas y personal de mantenimiento técnico dedicado.
+    
+    \item \textbf{Aumento de Productividad (+25\%):} La combinación del planificador APS y la optimización de Ardis elimina los tiempos muertos en máquina y optimiza el uso de materia prima.
+    
+    \item \textbf{Velocidad Comercial (2 días $\rightarrow$ 2 horas):} El módulo de usuarios externos permite a tiendas y distribuidores presupuestar sin esperar a la oficina técnica.
+    
+    \item \textbf{Control Total (Trazabilidad 100\%):} Toma de decisiones basada en datos reales de planta (Data-Driven), no en estimaciones o papel.
+\end{enumerate}
+
+\vspace{1cm}
+\hrule
+\vspace{0.5cm}
+\begin{center}
+    \textit{Documento creado para la presentación de la propuesta técnica y de negocio.} \\
+    \textbf{Fin del Documento}
+\end{center}
+
+\end{document}

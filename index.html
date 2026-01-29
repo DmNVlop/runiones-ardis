@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flujo de Negocio SaaS Factory</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap");
+
+      :root {
+        --primary: #1e293b;
+        --sales-color: #059669; /* Emerald Green */
+        --sales-bg: #ecfdf5;
+        --factory-color: #2563eb; /* Royal Blue */
+        --factory-bg: #eff6ff;
+        --worker-color: #d97706; /* Amber */
+        --worker-bg: #fffbeb;
+        --arrow-color: #cbd5e1;
+        --text-muted: #64748b;
+        --ardis-blue: #003057; /* Ardis Official Blue */
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f1f5f9;
+        color: #334155;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      .canvas {
+        max-width: 1650px;
+        width: 100%;
+        background: white;
+        padding: 50px;
+        border-radius: 24px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* --- SUPER ADMIN BANNER --- */
+      .saas-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--primary);
+        color: white;
+        padding: 20px 30px;
+        border-radius: 12px;
+        margin-bottom: 50px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .saas-brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .saas-badge {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      /* --- FACTORY CONTAINER --- */
+      .factory-ecosystem {
+        border: 3px dashed #e2e8f0;
+        border-radius: 20px;
+        padding: 50px 30px;
+        position: relative;
+        background: #f8fafc;
+        margin-bottom: 50px;
+      }
+
+      .factory-label {
+        position: absolute;
+        top: -18px;
+        left: 30px;
+        background: white;
+        padding: 5px 20px;
+        font-weight: 800;
+        color: var(--primary);
+        border: 3px dashed #e2e8f0;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+      }
+
+      /* --- FLOW GRID --- */
+      .flow-grid {
+        display: grid;
+        grid-template-columns: 1fr 0.2fr 1.3fr 0.2fr 1fr;
+        align-items: stretch;
+        gap: 15px;
+      }
+
+      /* --- CARDS COMMON --- */
+      .process-card {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        border-top: 5px solid transparent;
+        transition: transform 0.3s;
+      }
+      .process-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .card-body {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        flex-grow: 1;
+      }
+
+      .icon-box {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: white;
+      }
+
+      /* --- SPECIFIC MODULES --- */
+      .card-sales {
+        border-color: var(--sales-color);
+        background: linear-gradient(to bottom right, var(--sales-bg), white);
+      }
+      .card-sales .icon-box {
+        background: var(--sales-color);
+      }
+      .card-sales .card-header {
+        color: var(--sales-color);
+      }
+
+      .card-factory {
+        border-color: var(--factory-color);
+        background: linear-gradient(to bottom right, var(--factory-bg), white);
+        grid-column: 3;
+      }
+      .card-factory .icon-box {
+        background: var(--factory-color);
+      }
+      .card-factory .card-header {
+        color: var(--factory-color);
+      }
+
+      .card-worker {
+        border-color: var(--worker-color);
+        background: linear-gradient(to bottom right, var(--worker-bg), white);
+        grid-column: 5;
+      }
+      .card-worker .icon-box {
+        background: var(--worker-color);
+      }
+      .card-worker .card-header {
+        color: var(--worker-color);
+      }
+
+      /* --- INTERNAL SUB-BLOCKS (APS/MES) --- */
+      .sub-system-container {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+      }
+      .sub-system {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid #bfdbfe;
+        padding: 15px;
+        border-radius: 10px;
+      }
+      .sub-title {
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--factory-color);
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .sub-desc {
+        font-size: 0.8rem;
+        line-height: 1.3;
+      }
+
+      /* --- ARDIS INTEGRATION BOX --- */
+      .ardis-box {
+        margin-top: 20px;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 15px;
+      }
+      .ardis-badge {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        padding: 10px 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+      }
+      .ardis-logo-img {
+        height: 22px;
+        width: auto;
+        object-fit: contain;
+      }
+      .ardis-text {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #003057; /* Ardis Blue Tone */
+        line-height: 1.2;
+      }
+
+      /* --- ARROWS --- */
+      .arrow-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .arrow-line {
+        height: 4px;
+        background: var(--arrow-color);
+        width: 100%;
+        border-radius: 2px;
+        position: relative;
+      }
+      .arrow-line::after {
+        content: "";
+        position: absolute;
+        right: -2px;
+        top: -6px;
+        width: 0;
+        height: 0;
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-left: 12px solid var(--arrow-color);
+      }
+      .arrow-label {
+        position: absolute;
+        top: 35%;
+        background: #f1f5f9;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .feedback-loop {
+        position: absolute;
+        bottom: 20px;
+        right: 15%;
+        width: 40%;
+        height: 40px;
+        border-bottom: 3px dashed var(--worker-color);
+        border-left: 3px dashed var(--worker-color);
+        border-radius: 0 0 0 20px;
+        z-index: 0;
+        opacity: 0.4;
+      }
+      .feedback-loop::after {
+        content: "Actualización MES en Tiempo Real";
+        position: absolute;
+        bottom: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.75rem;
+        color: var(--worker-color);
+        font-weight: bold;
+      }
+      .feedback-arrow-head {
+        position: absolute;
+        top: -10px;
+        left: -8px;
+        width: 0;
+        height: 0;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-bottom: 12px solid var(--worker-color);
+      }
+
+      .action-list {
+        margin: 10px 0 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .action-list li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        padding: 8px;
+        background: white;
+        border-radius: 6px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      /* --- NEW SECTION: VALUE PROPOSITION (ROI) --- */
+      .value-section {
+        display: flex;
+        gap: 40px;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 40px;
+      }
+
+      .value-intro {
+        flex: 1;
+      }
+      .value-intro h2 {
+        font-size: 1.8rem;
+        margin: 0 0 15px 0;
+        color: var(--primary);
+      }
+      .value-intro p {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--text-muted);
+      }
+
+      .value-grid {
+        flex: 2;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .benefit-card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+      .b-tech {
+        border-color: #6366f1;
+      }
+      .b-ops {
+        border-color: #10b981;
+      }
+      .b-scale {
+        border-color: #f59e0b;
+      }
+      .b-data {
+        border-color: #ec4899;
+      }
+
+      .b-title {
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .b-desc {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.4;
+      }
+      .b-metric {
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-top: 10px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        display: inline-block;
+      }
+
+      .b-tech .b-metric {
+        background: #e0e7ff;
+        color: #4338ca;
+      }
+      .b-ops .b-metric {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .b-scale .b-metric {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .b-data .b-metric {
+        background: #fce7f3;
+        color: #9d174d;
+      }
+
+      /* --- NEW ARDIS SECTION --- */
+      .ardis-section-full {
+        margin-top: 40px;
+        background: linear-gradient(to right, #f8fafc, #f1f5f9);
+        border: 1px solid #cbd5e1;
+        border-radius: 16px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .ardis-section-full::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 6px;
+        height: 100%;
+        background: var(--ardis-blue);
+      }
+
+      .ardis-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .ardis-benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .ardis-benefit {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .ab-title {
+        font-weight: 700;
+        color: var(--ardis-blue);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .ab-desc {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <!-- TOP LEVEL: SUPER ADMIN -->
+      <div class="saas-header">
+        <div class="saas-brand">
+          <i class="fa-solid fa-cloud-bolt" style="font-size: 1.8rem"></i>
+          <div>
+            <div style="font-weight: 800; font-size: 1.2rem">Plataforma de Gestión de Fábricas</div>
+            <div style="font-size: 0.8rem; opacity: 0.8">Gestión Multi-Tenant & Facturación Centralizada</div>
+          </div>
+        </div>
+        <div class="saas-badge"><i class="fa-solid fa-layer-group"></i> Arquitectura Escalable (1... N Fábricas)</div>
+      </div>
+
+      <!-- MAIN CONTEXT: THE FACTORY FLOW -->
+      <div class="factory-ecosystem">
+        <div class="factory-label">Instancia de Fábrica (Flujo Operativo)</div>
+
+        <div class="flow-grid">
+          <!-- 1. MODULE USERS (SALES) -->
+          <div class="process-card card-sales">
+            <div class="card-header">
+              <div class="icon-box"><i class="fa-solid fa-shop"></i></div>
+              <div>Módulo Comercial<br /><span style="font-size: 0.8rem; font-weight: 400; opacity: 0.8">Venta & Presupuestos</span></div>
+            </div>
+            <div class="card-body">
+              <p style="margin-top: 0">Descentralización de la venta. Permite a clientes externos cargar pedidos sin intervención interna.</p>
+              <ul class="action-list">
+                <li><i class="fa-solid fa-user-tie" style="color: var(--sales-color)"></i><strong>Tiendas Externas:</strong> Cotización 24/7.</li>
+                <li><i class="fa-solid fa-check-double" style="color: var(--sales-color)"></i><strong>Validación:</strong> Filtro comercial automático.</li>
+              </ul>
+            </div>
+            <!-- ARDIS INTEGRATION ADDITION -->
+            <div class="ardis-box">
+              <div class="ardis-badge">
+                <img
+                  src="ArdisApp.png"
+                  alt="ArdisApp Logo"
+                  class="ardis-logo-img"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.innerHTML = '<i class=\'fa-solid fa-cube\'></i> Integración ArdisApp en al Nube';
+                  " />
+                <div class="ardis-text">Presupuestador<br />y Área de Cliente</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ARROW 1 -->
+          <div class="arrow-container">
+            <div class="arrow-line"></div>
+            <div class="arrow-label">Pedido Aprobado</div>
+          </div>
+
+          <!-- 2. MODULE FACTORY (ADMIN / BRAIN) -->
+          <div class="process-card card-factory">
+            <div class="card-header">
+              <div class="icon-box"><i class="fa-solid fa-industry"></i></div>
+              <div>Módulo Fábrica<br /><span style="font-size: 0.8rem; font-weight: 400; opacity: 0.8">Core Operativo</span></div>
+            </div>
+            <div class="card-body">
+              <p>El cerebro de la planta. Transformación de pedidos comerciales en órdenes técnicas.</p>
+              <div class="sub-system-container">
+                <!-- APS SYSTEM -->
+                <div class="sub-system">
+                  <div class="sub-title"><i class="fa-solid fa-calendar-days"></i> APS</div>
+                  <div class="sub-desc"><strong>Planificador.</strong> Optimiza colas de trabajo y uso de maquinaria.</div>
+                </div>
+                <!-- MES SYSTEM -->
+                <div class="sub-system">
+                  <div class="sub-title"><i class="fa-solid fa-magnifying-glass-chart"></i> MES</div>
+                  <div class="sub-desc"><strong>Control.</strong> Trazabilidad en vivo de cada pieza.</div>
+                </div>
+              </div>
+
+              <!-- ARDIS INTEGRATION ADDITION -->
+              <div class="ardis-box">
+                <div class="ardis-badge" style="margin-bottom: 8px">
+                  <img
+                    src="ARDIS_Logo_Pos_rgb.png"
+                    alt="ARDIS Logo"
+                    class="ardis-logo-img"
+                    onerror="
+                      this.style.display = 'none';
+                      this.nextElementSibling.innerHTML = '<i class=\'fa-solid fa-cube\'></i> Integración Ardis Optimizer';
+                    " />
+                  <div class="ardis-text">Optimización de tableros<br />con ARDIS® Software</div>
+                </div>
+
+                <div class="ardis-badge">
+                  <img
+                    src="ArdisApp.png"
+                    alt="ArdisApp Logo"
+                    class="ardis-logo-img"
+                    onerror="
+                      this.style.display = 'none';
+                      this.nextElementSibling.innerHTML = '<i class=\'fa-solid fa-cube\'></i> Integración ArdisApp en al Nube';
+                    " />
+                  <div class="ardis-text">Gestion de Órdenes, <br />ASP y MES</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ARROW 2 -->
+          <div class="arrow-container">
+            <div class="arrow-line"></div>
+            <div class="arrow-label">Orden Técnica</div>
+          </div>
+
+          <!-- 3. MODULE WORKER (EXECUTION) -->
+          <div class="process-card card-worker">
+            <div class="card-header">
+              <div class="icon-box"><i class="fa-solid fa-helmet-safety"></i></div>
+              <div>Módulo Planta<br /><span style="font-size: 0.8rem; font-weight: 400; opacity: 0.8">Ejecución (Worker)</span></div>
+            </div>
+            <div class="card-body">
+              <p>Digitalización del operario. Eliminación del papel en planta mediante tablets.</p>
+              <ul class="action-list">
+                <li><i class="fa-solid fa-fingerprint" style="color: var(--worker-color)"></i><strong>Touch:</strong> Inicio/Fin tarea simple.</li>
+                <li><i class="fa-solid fa-triangle-exclamation" style="color: var(--worker-color)"></i><strong>Alertas:</strong> Reporte de paradas.</li>
+              </ul>
+            </div>
+            <!-- ARDIS INTEGRATION ADDITION -->
+            <div class="ardis-box">
+              <div class="ardis-badge" style="margin-bottom: 8px">
+                <img
+                  src="ARDIS_Logo_Pos_rgb.png"
+                  alt="ARDIS Logo"
+                  class="ardis-logo-img"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.innerHTML = '<i class=\'fa-solid fa-cube\'></i> Integración Ardis Optimizer';
+                  " />
+                <div class="ardis-text">Etiquetado de piezas<br />y gestión de Esquemas</div>
+              </div>
+
+              <div class="ardis-badge">
+                <img
+                  src="ArdisApp.png"
+                  alt="ArdisApp Logo"
+                  class="ardis-logo-img"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.innerHTML = '<i class=\'fa-solid fa-cube\'></i> Integración ArdisApp en al Nube';
+                  " />
+                <div class="ardis-text">Cola de Trabajo,<br />Gestión de Piezas<br />y Pedidos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEEDBACK LOOP -->
+        <div class="feedback-loop">
+          <div class="feedback-arrow-head"></div>
+        </div>
+      </div>
+
+      <!-- NEW SECTION: ROI & BUSINESS VALUE -->
+      <div class="value-section">
+        <div class="value-intro">
+          <h2>Impacto Estratégico</h2>
+          <p>¿Por qué adoptar esta arquitectura SaaS ahora?</p>
+          <p>
+            Este modelo elimina las barreras de entrada tecnológicas para las fábricas modernas, transformando costes fijos de IT en costes variables ajustados
+            a la producción, mientras digitaliza toda la cadena de valor.
+          </p>
+        </div>
+
+        <div class="value-grid">
+          <!-- Benefit 1: Cost Savings -->
+          <div class="benefit-card b-tech">
+            <div class="b-title">Reducción Costes IT <i class="fa-solid fa-server" style="color: #6366f1"></i></div>
+            <div class="b-desc">Eliminación de servidores locales, licencias complejas y personal de mantenimiento técnico dedicado.</div>
+            <div class="b-metric">▼ 40% Gasto Operativo</div>
+          </div>
+
+          <!-- Benefit 2: Efficiency -->
+          <div class="benefit-card b-ops">
+            <div class="b-title">Eficiencia Operativa <i class="fa-solid fa-stopwatch" style="color: #10b981"></i></div>
+            <div class="b-desc">El planificador (APS) y el MES reducen los tiempos muertos y optimizan el uso de materia prima.</div>
+            <div class="b-metric">▲ 25% Productividad</div>
+          </div>
+
+          <!-- Benefit 3: Sales Speed -->
+          <div class="benefit-card b-scale">
+            <div class="b-title">Velocidad Comercial <i class="fa-solid fa-rocket" style="color: #f59e0b"></i></div>
+            <div class="b-desc">El módulo de usuarios externos permite a tiendas y distribuidores presupuestar sin esperar a la oficina técnica.</div>
+            <div class="b-metric">Reducción ciclo venta: 2 días → 2h</div>
+          </div>
+
+          <!-- Benefit 4: Real Data -->
+          <div class="benefit-card b-data">
+            <div class="b-title">Control Total <i class="fa-solid fa-chart-pie" style="color: #ec4899"></i></div>
+            <div class="b-desc">Toma de decisiones basada en datos reales de planta (Data-Driven), no en estimaciones o papel.</div>
+            <div class="b-metric">Trazabilidad 100%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW ARDIS DEDICATED SECTION -->
+      <div class="ardis-section-full">
+        <div class="ardis-header-row">
+          <div>
+            <img
+              src="ARDIS_Logo_Pos_rgb.png"
+              alt="Ardis"
+              style="height: 35px; margin-bottom: 5px"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              " />
+            <div style="font-weight: 800; font-size: 1.2rem; color: #003057; display: none">Potenciado por Ardis®</div>
+            <div style="font-size: 0.9rem; color: #64748b">El estándar global en software de optimización para la industria del mueble.</div>
+          </div>
+          <div class="b-metric" style="background: #e0f2fe; color: #0284c7; font-size: 0.9rem">
+            <i class="fa-solid fa-certificate"></i> Tecnología Líder Integrada
+          </div>
+        </div>
+
+        <div class="ardis-benefits-grid">
+          <!-- Benefit 1 -->
+          <div class="ardis-benefit">
+            <div class="ab-title"><i class="fa-solid fa-scissors"></i> Optimización de Corte</div>
+            <div class="ab-desc">
+              Algoritmos avanzados que maximizan el rendimiento del tablero y gestionan retales (offcuts) automáticamente.
+              <br /><strong>Resultado:</strong> Menos desperdicio, más margen.
+            </div>
+          </div>
+          <!-- Benefit 2 -->
+          <div class="ardis-benefit">
+            <div class="ab-title"><i class="fa-solid fa-network-wired"></i> Conexión a Máquina (CAM)</div>
+            <div class="ab-desc">
+              Generación automática de programas CNC para seccionadoras y nesting. Elimina la programación manual a pie de máquina.
+              <br /><strong>Resultado:</strong> Cero errores humanos.
+            </div>
+          </div>
+          <!-- Benefit 3 -->
+          <div class="ardis-benefit">
+            <div class="ab-title"><i class="fa-solid fa-tags"></i> Etiquetado & Esquemas</div>
+            <div class="ab-desc">
+              Cada pieza nace identificada. La gestión de esquemas complejos asegura que el operario siempre sepa qué hacer.
+              <br /><strong>Resultado:</strong> Montaje fluido.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
